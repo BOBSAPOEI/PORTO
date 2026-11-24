@@ -3,6 +3,7 @@
 import {
   ContactShadows,
   Environment,
+  Lightformer,
   OrbitControls,
   RoundedBox,
 } from "@react-three/drei";
@@ -830,7 +831,36 @@ export function Mascot({
       <ambientLight intensity={0.5} />
       <directionalLight position={[3, 4, 4]} intensity={2.2} />
       <pointLight position={[-3, 1, -2]} color={ACCENT} intensity={18} />
-      <Environment preset="city" resolution={64} />
+      {/* reflections from lights built in the scene: nothing is downloaded, so a blocked CDN
+          (the "city" preset fetches an HDR file) can never take the page down */}
+      <Environment resolution={128} frames={1}>
+        <Lightformer
+          form="rect"
+          intensity={2.2}
+          position={[0, 4, 4]}
+          scale={[8, 3, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={1.2}
+          color="#d6e6ff"
+          position={[-5, 1, 2]}
+          scale={[4, 6, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={1.1}
+          color={ACCENT}
+          position={[5, 0, -2]}
+          scale={[4, 6, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={0.6}
+          position={[0, -4, 2]}
+          scale={[10, 2, 1]}
+        />
+      </Environment>
 
       {/* fit the whole character into the square canvas */}
       <group

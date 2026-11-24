@@ -35,7 +35,7 @@ export function BookHobbyCard() {
 
   return (
     <div
-      className="relative h-full min-h-[360px] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:min-h-[420px] sm:p-6"
+      className="relative h-full min-h-[330px] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 sm:min-h-[420px] sm:p-6"
       onMouseEnter={() => (paused.current = true)}
       onMouseLeave={() => (paused.current = false)}
     >
@@ -48,7 +48,7 @@ export function BookHobbyCard() {
       </motion.span>
 
       <motion.div
-        className="pointer-events-none absolute right-6 top-20 h-44 w-32 sm:right-9 sm:top-24 sm:h-56 sm:w-40"
+        className="pointer-events-none absolute right-6 top-16 h-44 w-32 sm:right-9 sm:top-24 sm:h-56 sm:w-40"
         style={{ perspective: 900 }}
         animate={{ y: [0, -10, 0] }}
         transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}

@@ -1,0 +1,815 @@
+/* ==========================================================================
+   Lucky Portfolio: a slot machine that spells my work.
+   Everything inside the machine is sized in cqw (1% of the machine's width),
+   so the whole thing scales as one piece from phones to desktops.
+   ========================================================================== */
+
+.ls-section {
+  position: relative;
+  margin-top: 6rem;
+  padding: 0 14px 9rem;
+}
+
+/* ---------------------------------------------------------------- heading */
+
+.ls-heading {
+  max-width: 64rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ls-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--accent);
+}
+
+.ls-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow:
+    0 0 0 4px rgba(0, 113, 227, 0.15),
+    0 0 14px rgba(0, 113, 227, 0.9);
+}
+
+.ls-title {
+  margin-top: 18px;
+  font-family: var(--font-geist-sans);
+  font-weight: 600;
+  font-size: clamp(30px, 4.3vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--foreground);
+  text-wrap: balance;
+}
+
+.ls-title span {
+  color: var(--muted);
+}
+
+.ls-sub {
+  max-width: 620px;
+  margin: 18px auto 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.ls-sub strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+/* ---------------------------------------------------------------- stage */
+
+.ls-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: 56px;
+  perspective: 1600px;
+  /* room for the lever on the right */
+  padding-right: clamp(36px, 7vw, 70px);
+}
+
+.ls-stage::before {
+  /* a soft blue spotlight behind the machine */
+  content: "";
+  position: absolute;
+  inset: -10% 10%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(0, 113, 227, 0.12),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.ls-machine {
+  --tilt: 0deg;
+  position: relative;
+  width: clamp(300px, min(80vw, calc((100svh - 220px) / 0.78)), 720px);
+  container-type: inline-size;
+  transform: rotateY(var(--tilt));
+  transform-style: preserve-3d;
+  font-family: var(--font-geist-sans);
+}
+
+.ls-floor {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -4cqw;
+  height: 7cqw;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(15, 23, 42, 0.35),
+    transparent
+  );
+  filter: blur(2px);
+}
+
+/* ---------------------------------------------------------------- cabinet */
+
+.ls-cabinet {
+  position: relative;
+  padding: 3.6cqw 0 0;
+  border-radius: 16cqw 16cqw 3cqw 3cqw;
+  /* a glossy pearl body: darker edges, bright highlight left of centre */
+  background: linear-gradient(
+    90deg,
+    #8e9aab 0%,
+    #cfd7e2 10%,
+    #eef2f7 26%,
+    #ffffff 38%,
+    #f3f6fa 52%,
+    #dde3ec 74%,
+    #b9c3d0 90%,
+    #7f8b9d 100%
+  );
+  box-shadow:
+    inset 0 0.5cqw 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1.2cqw 2cqw rgba(15, 23, 42, 0.12),
+    0 4cqw 6cqw -2cqw rgba(15, 23, 42, 0.45);
+}
+
+.ls-gloss {
+  position: absolute;
+  top: 6cqw;
+  bottom: 10cqw;
+  left: 9cqw;
+  width: 3cqw;
+  border-radius: 99px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0)
+  );
+  filter: blur(0.6cqw);
+  pointer-events: none;
+}
+
+/* dome */
+.ls-dome {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  height: 10cqw;
+  margin: 0 6cqw;
+  padding: 0 3cqw;
+  border-radius: 10cqw 10cqw 2cqw 2cqw;
+  background: linear-gradient(180deg, #2b8cf5, #0071e3 45%, #004c9c);
+  box-shadow:
+    inset 0 0.4cqw 0 rgba(255, 255, 255, 0.35),
+    inset 0 -0.6cqw 1.2cqw rgba(0, 0, 0, 0.3);
+}
+
+.ls-dome-text {
+  font-family: var(--font-geist-sans);
+  font-weight: 600;
+  font-size: 2.2cqw;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 0 0.2cqw 0.6cqw rgba(0, 0, 0, 0.3);
+}
+
+.ls-bulbs {
+  display: flex;
+  gap: 1.1cqw;
+}
+
+.ls-bulbs i {
+  width: 1.8cqw;
+  height: 1.8cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff8d6, #ffd23f 55%, #c99400);
+  box-shadow: 0 0 1.2cqw rgba(255, 210, 63, 0.8);
+}
+
+.is-spinning .ls-bulbs i {
+  animation: ls-chase 0.72s steps(1) infinite;
+}
+
+@keyframes ls-chase {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+    box-shadow: none;
+  }
+}
+
+/* window */
+.ls-frame {
+  margin: 3cqw 4cqw 0;
+  padding: 1.6cqw;
+  border-radius: 3cqw;
+  background: linear-gradient(
+    180deg,
+    #ffffff,
+    #c7ccd4 42%,
+    #f4f5f7 55%,
+    #a2a9b4
+  );
+  box-shadow:
+    inset 0 0.3cqw 0 #fff,
+    0 1cqw 2cqw -1cqw rgba(15, 23, 42, 0.5);
+}
+
+.ls-glass {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 0.8cqw;
+  padding: 1.2cqw;
+  border-radius: 1.8cqw;
+  background: #05070c;
+  box-shadow: inset 0 0 2cqw rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+}
+
+.ls-reflect {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.04) 32%,
+    transparent 33%,
+    transparent 64%,
+    rgba(255, 255, 255, 0.07) 65%,
+    transparent 80%
+  );
+  pointer-events: none;
+}
+
+/* reels: a cream drum, shaded top and bottom so it reads round */
+.ls-reel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 19cqw;
+  overflow: hidden;
+  border-radius: 1cqw;
+  background: linear-gradient(
+    180deg,
+    #5c6472 0%,
+    #d9dee6 18%,
+    #f5f7fa 50%,
+    #d9dee6 82%,
+    #5c6472 100%
+  );
+}
+
+.ls-peek {
+  flex: none;
+  width: 84%;
+  height: 3cqw;
+  background: #fff;
+  opacity: 0.55;
+}
+
+.ls-peek-top {
+  border-radius: 0 0 0.8cqw 0.8cqw;
+}
+
+.ls-peek-bottom {
+  border-radius: 0.8cqw 0.8cqw 0 0;
+}
+
+.ls-tile {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  width: 84%;
+  margin: 0.7cqw 0;
+  border-radius: 0.9cqw;
+  background: #ffffff;
+  box-shadow:
+    inset 0 0 0 0.25cqw rgba(0, 113, 227, 0.35),
+    0 0.3cqw 0.6cqw rgba(0, 0, 0, 0.25);
+  font-family: var(--font-geist-sans);
+  font-weight: 700;
+  font-size: 6.4cqw;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.ls-tile::before {
+  content: "";
+  position: absolute;
+  top: 0.8cqw;
+  left: 50%;
+  width: 0.7cqw;
+  height: 0.7cqw;
+  margin-left: -0.35cqw;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.ls-tile.is-star {
+  color: rgba(0, 113, 227, 0.2);
+  font-size: 4cqw;
+}
+
+.ls-tile.is-gold {
+  background: #fff3c4;
+  color: #b7791f;
+  box-shadow:
+    inset 0 0 0 0.25cqw rgba(183, 121, 31, 0.55),
+    0 0 1.6cqw rgba(255, 196, 0, 0.6);
+}
+
+.ls-tile.is-gold::before {
+  background: #d69e2e;
+}
+
+.ls-tile.is-blur {
+  filter: blur(0.25cqw);
+  transform: translateY(-6%);
+}
+
+.ls-tile.is-landed {
+  animation: ls-land 0.42s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes ls-land {
+  0% {
+    transform: translateY(-38%) scale(1);
+  }
+  55% {
+    transform: translateY(8%) scale(1.08);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------------------------------------------------------------- button deck */
+
+.ls-deck {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  margin: 3cqw 4cqw 0;
+}
+
+.ls-keys {
+  display: flex;
+  gap: 1.2cqw;
+}
+
+.ls-key {
+  display: grid;
+  place-items: center;
+  width: 8.6cqw;
+  height: 7.4cqw;
+  border-radius: 1.2cqw;
+  background: linear-gradient(
+    180deg,
+    #ffffff,
+    #cfd4db 48%,
+    #eef0f3 52%,
+    #aab1bc
+  );
+  box-shadow:
+    0 0.9cqw 0 #7d8796,
+    0 1.4cqw 1.6cqw rgba(15, 23, 42, 0.35),
+    inset 0 0.3cqw 0 #fff;
+  font-family: var(--font-geist-sans);
+  font-weight: 600;
+  font-size: 1.6cqw;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #2a3140;
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s,
+    color 0.2s;
+}
+
+.ls-key:active {
+  transform: translateY(0.75cqw);
+  box-shadow:
+    0 0.15cqw 0 #7d8796,
+    0 0.4cqw 0.8cqw rgba(15, 23, 42, 0.3),
+    inset 0 0.3cqw 0 #fff;
+}
+
+.ls-key.is-active {
+  color: var(--accent);
+  box-shadow:
+    0 0.9cqw 0 #7d8796,
+    0 0 0 0.35cqw rgba(0, 113, 227, 0.55),
+    0 0 2.4cqw rgba(0, 113, 227, 0.55),
+    inset 0 0.3cqw 0 #fff;
+}
+
+.ls-display {
+  flex: 1;
+  display: flex;
+  justify-content: space-around;
+  min-width: 0;
+  padding: 1cqw 1.4cqw;
+  border-radius: 1.2cqw;
+  background: #0b1220;
+  box-shadow: inset 0 0.4cqw 1cqw rgba(0, 0, 0, 0.8);
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 2.6cqw;
+  font-variant-numeric: tabular-nums;
+  color: #6fd8ff;
+  text-shadow: 0 0 1cqw rgba(111, 216, 255, 0.9);
+}
+
+.ls-display span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.ls-display small {
+  font-size: 1.05cqw;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(111, 216, 255, 0.55);
+  text-shadow: none;
+}
+
+.ls-round {
+  flex: none;
+  width: 4.6cqw;
+  height: 4.6cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #c4cad3 60%, #8f98a6);
+  box-shadow:
+    0 0.6cqw 0 #7d8796,
+    0 1cqw 1.2cqw rgba(15, 23, 42, 0.3);
+  transition: transform 0.08s;
+}
+
+.ls-round:active {
+  transform: translateY(0.5cqw);
+}
+
+.ls-spin {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 10cqw;
+  height: 10cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #c4cad3 60%, #8f98a6);
+  box-shadow:
+    0 0.9cqw 0 #7d8796,
+    0 1.6cqw 2cqw rgba(15, 23, 42, 0.35);
+  transition: transform 0.08s;
+}
+
+.ls-spin span {
+  display: grid;
+  place-items: center;
+  width: 7cqw;
+  height: 7cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #5eb0ff, #0071e3 55%, #004c9c);
+  box-shadow: inset 0 -0.4cqw 0.8cqw rgba(0, 0, 0, 0.35);
+  font-family: var(--font-geist-sans);
+  font-weight: 700;
+  font-size: 1.7cqw;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.ls-spin:active {
+  transform: translateY(0.75cqw);
+}
+
+/* ---------------------------------------------------------------- lower door + ticket */
+
+.ls-door {
+  position: relative;
+  height: 15cqw;
+  margin: 3.4cqw 4cqw 0;
+  border-radius: 2cqw;
+  background: linear-gradient(180deg, #dfe5ed, #f2f5f9 40%, #d5dce6);
+  box-shadow:
+    inset 0 0.6cqw 1.4cqw rgba(15, 23, 42, 0.22),
+    inset 0 -0.3cqw 0 rgba(255, 255, 255, 0.8);
+}
+
+.ls-slot {
+  position: absolute;
+  top: 2.6cqw;
+  left: 50%;
+  width: 34cqw;
+  height: 1.8cqw;
+  margin-left: -17cqw;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #1a2030, #05070c);
+  box-shadow:
+    0 0 0 0.6cqw #c9ced6,
+    0 0 0 0.9cqw #ffffff,
+    0 0.6cqw 1cqw rgba(15, 23, 42, 0.4);
+  z-index: 2;
+}
+
+.ls-door-label {
+  position: absolute;
+  bottom: 2cqw;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 1.15cqw;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: #7d8796;
+}
+
+/* the ticket hangs out of the slot, over the door and below the machine */
+.ls-ticket-clip {
+  position: absolute;
+  top: 3.5cqw;
+  left: 50%;
+  width: 31cqw;
+  margin-left: -15.5cqw;
+  height: 60cqw;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.ls-ticket {
+  position: relative;
+  padding: 2.6cqw 2.4cqw 3.6cqw;
+  background: #fff8ea;
+  box-shadow: 0 1cqw 2cqw rgba(15, 23, 42, 0.25);
+  pointer-events: auto;
+  transition: transform 0.05s steps(1);
+  /* torn, scalloped bottom edge */
+  -webkit-mask:
+    radial-gradient(1.2cqw at 50% 100%, transparent 98%, #000) 50% 100% / 2.4cqw
+      1.2cqw repeat-x,
+    linear-gradient(#000, #000) top / 100% calc(100% - 1.15cqw) no-repeat;
+  mask:
+    radial-gradient(1.2cqw at 50% 100%, transparent 98%, #000) 50% 100% / 2.4cqw
+      1.2cqw repeat-x,
+    linear-gradient(#000, #000) top / 100% calc(100% - 1.15cqw) no-repeat;
+}
+
+.ls-ticket-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 1cqw;
+  padding-bottom: 1.2cqw;
+  border-bottom: 0.25cqw dashed rgba(0, 113, 227, 0.35);
+  font-size: 1.2cqw;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.ls-ticket h3 {
+  margin-top: 1.6cqw;
+  font-family: var(--font-geist-sans);
+  font-weight: 600;
+  font-size: 3.2cqw;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #121316;
+}
+
+.ls-ticket-line {
+  margin-top: 1cqw;
+  font-size: 1.6cqw;
+  line-height: 1.45;
+  color: #4a5160;
+}
+
+.ls-ticket a {
+  display: inline-block;
+  margin-top: 1.4cqw;
+  font-size: 1.6cqw;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.3cqw;
+  word-break: break-all;
+}
+
+.ls-ticket.is-jackpot {
+  background: #fff3c4;
+}
+
+.ls-base {
+  height: 4cqw;
+  margin-top: 3.4cqw;
+  border-radius: 0 0 3cqw 3cqw;
+  background: linear-gradient(180deg, #4a5466, #1c2230);
+}
+
+/* ---------------------------------------------------------------- lever */
+
+.ls-lever {
+  --rod: 17cqw;
+  position: absolute;
+  top: 30cqw;
+  right: -8.5cqw;
+  width: 8cqw;
+  height: var(--rod);
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.ls-lever:active {
+  cursor: grabbing;
+}
+
+.ls-lever:focus-visible .ls-ball {
+  box-shadow:
+    0 0 0 0.6cqw rgba(0, 113, 227, 0.4),
+    inset -0.8cqw -1cqw 1.6cqw rgba(0, 0, 0, 0.35);
+}
+
+.ls-hub {
+  position: absolute;
+  left: 50%;
+  bottom: -2.4cqw;
+  width: 5.2cqw;
+  height: 5.2cqw;
+  margin-left: -2.6cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #c4cad3 55%, #7d8796);
+  box-shadow: 0 0.6cqw 1.2cqw rgba(15, 23, 42, 0.4);
+  z-index: 2;
+}
+
+.ls-rod {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 1.5cqw;
+  height: var(--rod);
+  margin-left: -0.75cqw;
+  border-radius: 99px;
+  background: linear-gradient(
+    90deg,
+    #8f98a6,
+    #ffffff 40%,
+    #c4cad3 70%,
+    #7d8796
+  );
+  transform-origin: 50% 100%;
+}
+
+.ls-ball {
+  position: absolute;
+  left: 50%;
+  top: -3.4cqw;
+  width: 6.4cqw;
+  height: 6.4cqw;
+  margin-left: -3.2cqw;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    #9fd0ff,
+    #2b8cf5 35%,
+    #0058b0 70%,
+    #003a75
+  );
+  box-shadow:
+    inset -0.8cqw -1cqw 1.6cqw rgba(0, 0, 0, 0.35),
+    0 1cqw 1.6cqw rgba(15, 23, 42, 0.35);
+  z-index: 3;
+}
+
+.ls-hint {
+  position: absolute;
+  top: 26cqw;
+  right: -14.5cqw;
+  writing-mode: vertical-rl;
+  font-size: 1.3cqw;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  transition: opacity 0.6s;
+  white-space: nowrap;
+}
+
+.ls-hint.is-gone {
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------------- coins */
+
+.ls-coins {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+}
+
+.ls-coin {
+  position: absolute;
+  left: -13px;
+  top: -13px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff4c2, #ffc83d 55%, #c98a00);
+  box-shadow:
+    inset 0 0 0 2px rgba(201, 138, 0, 0.6),
+    0 3px 6px rgba(0, 0, 0, 0.25);
+  font-family: var(--font-geist-sans);
+  font-weight: 700;
+  font-size: 13px;
+  color: #8a5a00;
+}
+
+/* ---------------------------------------------------------------- tablets & phones */
+
+@media (max-width: 1023px) {
+  .ls-section {
+    padding-inline: 24px;
+  }
+}
+
+@media (max-width: 639px) {
+  .ls-section {
+    margin-top: 4rem;
+    padding-inline: 14px;
+  }
+
+  .ls-machine {
+    width: min(78vw, 440px);
+  }
+
+  .ls-display,
+  .ls-hint {
+    display: none;
+  }
+
+  .ls-deck {
+    justify-content: space-between;
+  }
+
+  .ls-key {
+    font-size: 1.9cqw;
+  }
+
+  .ls-ticket-clip {
+    width: 56cqw;
+    margin-left: -28cqw;
+    height: 90cqw;
+  }
+
+  .ls-slot {
+    width: 58cqw;
+    margin-left: -29cqw;
+  }
+
+  .ls-ticket {
+    padding: 4cqw 4cqw 6cqw;
+  }
+
+  .ls-ticket-top {
+    font-size: 2.2cqw;
+  }
+
+  .ls-ticket h3 {
+    font-size: 5.6cqw;
+  }
+
+  .ls-ticket-line,
+  .ls-ticket a {
+    font-size: 3cqw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ls-tile.is-landed,
+  .is-spinning .ls-bulbs i {
+    animation: none;
+  }
+}

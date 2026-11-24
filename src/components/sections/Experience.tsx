@@ -18,7 +18,7 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="relative flex min-h-screen flex-col justify-center overflow-hidden py-16 sm:py-20"
+      className="relative flex min-h-svh flex-col justify-center overflow-hidden pb-16 pt-28 sm:py-20"
     >
       <GlowOrb
         className="-right-32 top-1/3 h-[380px] w-[380px] opacity-35"
@@ -40,14 +40,18 @@ export function Experience() {
         <div ref={timelineRef} className="relative mt-8 flex flex-col">
           <motion.div
             style={{ scaleY }}
-            className="absolute left-0 top-0 hidden h-full w-px origin-top bg-gradient-to-b from-[var(--accent)] via-[#bf5af2] to-transparent sm:block"
+            className="absolute left-0 top-0 h-full w-px origin-top bg-gradient-to-b from-[var(--accent)] via-[#bf5af2] to-transparent"
           />
           {experience.map((item, i) => (
             <AnimatedSection
               key={`${item.role}-${i}`}
               delay={0.15 + i * 0.1}
-              className="group relative grid grid-cols-1 gap-2 border-t border-[var(--border)] py-6 sm:grid-cols-[160px_1fr] sm:pl-6"
+              className="group relative grid grid-cols-1 gap-2 border-t border-[var(--border)] py-6 pl-6 sm:grid-cols-[160px_1fr]"
             >
+              <span
+                aria-hidden="true"
+                className="absolute left-0 top-[1.85rem] h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-[var(--accent)] ring-4 ring-[var(--background)]"
+              />
               <span className="text-sm text-[var(--muted)]">
                 {item.period}
               </span>

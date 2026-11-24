@@ -2,27 +2,52 @@
 
 import { Canvas } from "@react-three/fiber";
 import { Suspense } from "react";
-import { CityModel } from "@/components/shared/CityModel";
+import { type EmoteRequest, Mascot } from "@/components/shared/Mascot";
 import { cn } from "@/lib/utils";
 
 interface Scene3DProps {
   className?: string;
   reducedMotion?: boolean;
   interactive?: boolean;
+  emote?: EmoteRequest | null;
 }
 
-export function Scene3D({ className, reducedMotion, interactive = true }: Scene3DProps) {
+export function Scene3D({
+  className,
+  reducedMotion,
+  interactive = true,
+  emote = null,
+}: Scene3DProps) {
   return (
-    <div className={cn(interactive ? "pointer-events-auto" : "pointer-events-none", className)}>
+    <div
+      className={cn(
+        interactive ? "pointer-events-auto" : "pointer-events-none",
+        className,
+      )}
+    >
       <Canvas
         camera={{ position: [0, 0, 3.6], fov: 45 }}
-        gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}
-        dpr={[1, 1.5]}
-        performance={{ min: 0.3 }}
-        style={{ background: "transparent", pointerEvents: interactive ? "auto" : "none" }}
+        // small canvas, so it can afford to render sharp: at least 1.5x (supersampled on 1x screens)
+        // and up to 2.5x on retina. performance.min 1 stops drei from dropping the resolution while
+        // the character is being dragged, which is what made it look soft.
+        gl={{
+          alpha: true,
+          antialias: true,
+          powerPreference: "high-performance",
+        }}
+        dpr={[1.5, 2.5]}
+        performance={{ min: 1 }}
+        style={{
+          background: "transparent",
+          pointerEvents: interactive ? "auto" : "none",
+        }}
       >
         <Suspense fallback={null}>
-          <CityModel reducedMotion={reducedMotion} interactive={interactive} />
+          <Mascot
+            reducedMotion={reducedMotion}
+            interactive={interactive}
+            emote={emote}
+          />
         </Suspense>
       </Canvas>
     </div>

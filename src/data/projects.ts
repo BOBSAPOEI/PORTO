@@ -44,28 +44,6 @@ export const projects: Project[] = [
     liveUrl: "https://calder-jewels.vercel.app/",
   },
   {
-    slug: "mount-calder",
-    title: "Mount Calder",
-    description:
-      "Proyek 3D interaktif yang menampilkan pemandangan gunung dengan animasi awan dan pencahayaan dinamis. Pengguna dapat menjelajahi lingkungan gunung Calder dari berbagai sudut pandang.",
-    tech: ["Three.js", "React Three Fiber", "TypeScript"],
-    kind: "web",
-    category: "Web — 3D Interaktif",
-    screenshot: "/images/projects/calder-cover.jpg",
-    video: "/videos/projects/calder-1080.mp4",
-  },
-  {
-    slug: "wine-calder",
-    title: "Wine Calder",
-    description:
-      "Aplikasi web untuk koleksi anggur Calder dengan animasi botol anggur 3D yang elegan. Menampilkan detail produk anggur dengan efek visual yang menarik.",
-    tech: ["Next.js", "Three.js", "React Three Fiber", "Tailwind CSS"],
-    kind: "web",
-    category: "Web — 3D Product Showcase",
-    screenshot: "/images/projects/calder-cover.jpg",
-    video: "/videos/projects/calders-1080.mp4",
-  },
-  {
     slug: "dukun",
     title: "Dukun",
     description:
@@ -75,5 +53,25 @@ export const projects: Project[] = [
     category: "Web — 3D Interaktif",
     screenshot: "/images/projects/dukun-cover.jpg",
     liveUrl: "/showcase/dukun/index.html",
+  },
+  {
+    slug: "mint-and-cream",
+    title: "Mint & Cream",
+    description:
+      "Situs brand untuk Calders — cream liqueur rasa blueberry, mint, dan madu. Berandanya adalah film animasi bernarasi \u201cThe Honey Moon\u201d yang berjalan mengikuti scroll, lengkap dengan lima gerbang interaktif (tangkap, putar, aduk, tahan), musik dan efek suara yang disintesis langsung lewat Web Audio API, serta suara karakter dari Speech Synthesis. Halaman lain memakai gaya ilustrasi yang sama: cerita per bab, koleksi rasa dengan botol berputar, resep yang gelasnya terisi saat di-scroll, toko pre-order, jurnal, dan peta stockist. Semua ilustrasinya vektor orisinal yang digenerate dari kode.",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Web Audio API"],
+    kind: "web",
+    category: "Web — Film Interaktif",
+    liveUrl: "https://winecalders.vercel.app/",
+  },
+  {
+    slug: "mount-clader",
+    title: "Mount Clader",
+    description:
+      "Studi rekreasi situs korporat Montfort Group yang kemudian di-rebrand menjadi Calder Group. Hero-nya pegunungan salju 3D di antara awan yang bergerak saat di-scroll, dengan perpindahan bab tiga dimensi dalam satu engine three.js yang tetap hidup antarhalaman, smooth scroll Lenis, animasi GSAP, serta halaman divisi Trading, Capital, Maritime, dan Fort Energy.",
+    tech: ["Next.js", "React", "TypeScript", "Three.js", "GSAP", "Lenis", "Tailwind CSS"],
+    kind: "web",
+    category: "Web — 3D Interaktif",
+    liveUrl: "https://mount-clader.vercel.app/",
   },
 ];

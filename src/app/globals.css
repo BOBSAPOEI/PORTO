@@ -10,17 +10,8 @@
   --accent-strong: #0058b0;
 }
 
-/* Full-screen immersive pages (/projects): no page scroll, no footer, no swipe-to-go-back overscroll.
-   :has() applies from the first server-rendered paint. */
-html:has([data-immersive-stage]) {
-  overscroll-behavior: none;
-}
-
-html:has([data-immersive-stage]) body {
-  overflow: hidden;
-}
-
-html:has([data-immersive-stage]) footer {
+/* returning visitors (same tab session) skip the intro curtain; set by an inline script before paint */
+html[data-preloaded] [data-preloader] {
   display: none;
 }
 
@@ -40,6 +31,17 @@ html:has([data-immersive-stage]) footer {
 
 html {
   scroll-padding-top: 88px;
+  /* the project panel locks page scroll; keep the scrollbar's space so the grid doesn't jump */
+  scrollbar-gutter: stable;
+  /* iOS: no font boosting in landscape, no grey flash on every tap */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
@@ -91,6 +93,75 @@ body {
   animation: marquee 28s linear infinite;
 }
 
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* a dash that keeps travelling along a pathLength="1" wire in the workflow section */
+@keyframes workflow-flow {
+  from {
+    stroke-dashoffset: 0.1;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+.workflow-flow {
+  animation: workflow-flow 2.6s linear infinite;
+}
+
+@keyframes workflow-drip {
+  from {
+    top: -3rem;
+  }
+  to {
+    top: 100%;
+  }
+}
+
+.workflow-drip {
+  animation: workflow-drip 2.4s linear infinite;
+}
+
+/* the workflow section's background: ripples leaving the centre node, and slow aurora lights */
+@keyframes workflow-ripple {
+  from {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  to {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+
+.workflow-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  vector-effect: non-scaling-stroke;
+  animation: workflow-ripple 4.8s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+}
+
+@keyframes workflow-aurora {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(6%, -8%) scale(1.12);
+  }
+  66% {
+    transform: translate(-5%, 6%) scale(0.94);
+  }
+}
+
+.workflow-aurora {
+  animation: workflow-aurora 18s ease-in-out infinite;
+}
+
 @keyframes drift {
   0%,
   100% {
@@ -101,11 +172,13 @@ body {
   }
 }
 
+/* the radial gradient is already soft: a blur filter on top forced Safari to re-rasterise
+   every orb on each animation frame, which is what made scrolling stutter on iPhone */
 .glow-orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(70px);
   pointer-events: none;
+  will-change: transform;
   animation: drift 9s ease-in-out infinite;
 }
 
@@ -124,17 +197,18 @@ body {
   animation: gradient-shift 4s linear infinite;
 }
 
+/* scaled more vertically than horizontally so the halo stays an even ring around the pill */
 @keyframes pulse-ring {
   0% {
-    transform: scale(0.95);
-    opacity: 0.6;
+    transform: scale(1, 1);
+    opacity: 0.45;
   }
   70% {
-    transform: scale(1.4);
+    transform: scale(1.12, 1.45);
     opacity: 0;
   }
   100% {
-    transform: scale(1.4);
+    transform: scale(1.12, 1.45);
     opacity: 0;
   }
 }

@@ -64,6 +64,8 @@ img{display:block}
 @keyframes kenburns{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.09) translate(-1%,-1%)}}
 .hero__reveal canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero__vignette{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(255,255,255,.35),transparent,rgba(255,255,255,.35))}
+/* phones: the copy stacks over the darkest part of the portrait, so lift the photo behind it */
+@media(max-width:1023px){.hero__vignette{background:linear-gradient(to bottom,rgba(255,255,255,.78),rgba(255,255,255,.55) 45%,rgba(255,255,255,.3) 70%,rgba(255,255,255,.5))}}
 .hero__watermark{pointer-events:none;position:absolute;inset-inline:0;bottom:7rem;z-index:1;text-align:center;user-select:none;font-weight:700;line-height:1;font-size:13rem;color:rgba(255,255,255,.4);opacity:0;transform:translateY(20px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
 .hero__watermark.revealed{opacity:1;transform:translateY(0);color:rgba(255,255,255,.4)}
 .hero__content{position:relative;z-index:20;display:flex;flex-direction:column;gap:2rem;padding:7rem 1.25rem 5rem}

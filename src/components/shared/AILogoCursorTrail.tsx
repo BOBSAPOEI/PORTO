@@ -47,6 +47,8 @@ export function AILogoCursorTrail() {
     if (!section) return;
 
     function handleMove(e: PointerEvent) {
+      // a cursor effect: finger drags are page scrolls and shouldn't drop logos behind them
+      if (e.pointerType !== "mouse") return;
       const now = performance.now();
       if (now - lastSpawnAt.current < SPAWN_THROTTLE_MS) return;
 

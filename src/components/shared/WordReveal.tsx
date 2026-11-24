@@ -1,7 +1,9 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import { isValidElement, type ReactNode } from "react";
+import { Fragment, isValidElement, type ReactNode } from "react";
+
+const isBreak = (w: unknown) => isValidElement(w) && w.type === "br";
 
 interface WordRevealProps {
   words: (string | ReactNode)[];
@@ -40,18 +42,21 @@ export function WordReveal({ words, delayStart = 0, className, as = "h1" }: Word
       className={className}
     >
       {words.map((w, i) => {
-        if (isValidElement(w) && w.type === "br") {
-          return <br key={i} />;
-        }
+        if (isBreak(w)) return <br key={i} />;
+        const next = words[i + 1];
+        // a space inside an inline-block collapses, so the gap between words lives outside it
+        const gap = next !== undefined && !isBreak(next);
         return (
-          <motion.span
-            key={i}
-            variants={word}
-            className="inline-block"
-            style={{ transformOrigin: "50% 100%" }}
-          >
-            {w}
-          </motion.span>
+          <Fragment key={i}>
+            <motion.span
+              variants={word}
+              className="inline-block"
+              style={{ transformOrigin: "50% 100%" }}
+            >
+              {typeof w === "string" ? w.trim() : w}
+            </motion.span>
+            {gap && " "}
+          </Fragment>
         );
       })}
     </Component>

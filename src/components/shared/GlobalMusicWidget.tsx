@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Pause, Play, SkipBack, SkipForward } from "lucide-react";
 import { trackThumbnail, useMusicPlayer } from "@/lib/musicPlayer";
+import { cn } from "@/lib/utils";
 
 export function GlobalMusicWidget() {
   const { ready, playing, track, toggle, next, prev } = useMusicPlayer();
@@ -11,16 +12,18 @@ export function GlobalMusicWidget() {
     <AnimatePresence>
       {ready && (
         <motion.div
+          data-music-widget
           initial={{ opacity: 0, y: 16, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 16, scale: 0.9 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
-          className="group fixed bottom-5 right-5 z-40 flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--background)]/90 py-2 pl-2 pr-3 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.35)] backdrop-blur-md transition-transform hover:scale-[1.02] sm:bottom-6 sm:right-6"
+          // phones control the music from the header, where it can't cover the page
+          className="group fixed bottom-6 right-6 z-40 hidden items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--background)]/90 py-2 pl-2 pr-3 shadow-[0_10px_30px_-10px_rgba(0,0,0,0.35)] backdrop-blur-md transition-transform hover:scale-[1.02] md:flex"
         >
           <button
             type="button"
             onClick={prev}
-            aria-label={`Lagu sebelumnya`}
+            aria-label="Lagu sebelumnya"
             className="grid h-7 w-7 shrink-0 place-items-center rounded-full text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
           >
             <SkipBack className="h-3.5 w-3.5 fill-current" />
@@ -40,7 +43,13 @@ export function GlobalMusicWidget() {
                 playing ? "animate-[spin_8s_linear_infinite]" : ""
               }`}
             />
-            <span className="absolute inset-0 grid place-items-center rounded-full bg-black/30 opacity-0 transition-opacity group-hover/play:opacity-100">
+            {/* paused: always show the play glyph (touch has no hover); playing: only on hover */}
+            <span
+              className={cn(
+                "absolute inset-0 grid place-items-center rounded-full bg-black/30 transition-opacity",
+                playing ? "opacity-0 group-hover/play:opacity-100" : "opacity-100",
+              )}
+            >
               {playing ? (
                 <Pause className="h-3 w-3 fill-white text-white" />
               ) : (
@@ -49,7 +58,7 @@ export function GlobalMusicWidget() {
             </span>
           </button>
 
-          <span className="hidden max-w-[9rem] flex-col items-start text-left sm:flex">
+          <span className="flex max-w-[9rem] flex-col items-start text-left">
             <span className="truncate text-xs font-semibold leading-tight text-[var(--foreground)]">
               {track.title}
             </span>

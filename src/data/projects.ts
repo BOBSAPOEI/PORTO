@@ -3,6 +3,36 @@ import type { Project } from "@/types";
 // Tambahkan liveUrl / repoUrl begitu tersedia (App Store, TestFlight, atau GitHub).
 export const projects: Project[] = [
   {
+    slug: "mount-clader",
+    title: "Mount Clader",
+    description:
+      "Studi rekreasi situs korporat Montfort Group yang kemudian di-rebrand menjadi Calder Group. Hero-nya pegunungan salju 3D di antara awan yang bergerak saat di-scroll, dengan perpindahan bab tiga dimensi dalam satu engine three.js yang tetap hidup antarhalaman, smooth scroll Lenis, animasi GSAP, serta halaman divisi Trading, Capital, Maritime, dan Fort Energy.",
+    tech: ["Next.js", "React", "TypeScript", "Three.js", "GSAP", "Lenis", "Tailwind CSS"],
+    kind: "web",
+    category: "Web — 3D Interaktif",
+    liveUrl: "https://mount-clader.vercel.app/",
+  },
+  {
+    slug: "deep-calder",
+    title: "Deep Calder",
+    description:
+      "Situs untuk studio web imersif yang mengajak pengunjung menyelam ke laut dalam. Scroll membawa kamera turun 4.800 meter dari zona cahaya sampai ke dasar laut, dengan meteran kedalaman yang terus berjalan. Es kristal 3D-nya dirender sungguhan — membiaskan cahaya, bisa di-hover, diputar, dan diklik — lalu di dasar menunggu bangkai Titanic dan seekor megalodon. Tampilannya sinematik berkat bloom dan depth of field, dengan suara laut yang disintesis langsung lewat Web Audio API.",
+    tech: ["Next.js", "React", "TypeScript", "Three.js", "GSAP", "Lenis", "Web Audio API"],
+    kind: "web",
+    category: "Web — 3D Interaktif",
+    repoUrl: "https://github.com/BOBSAPOEI/DEEP-CALDER",
+  },
+  {
+    slug: "mint-and-cream",
+    title: "Mint & Cream",
+    description:
+      "Situs brand untuk Calders — cream liqueur rasa blueberry, mint, dan madu. Berandanya adalah film animasi bernarasi \u201cThe Honey Moon\u201d yang berjalan mengikuti scroll, lengkap dengan lima gerbang interaktif (tangkap, putar, aduk, tahan), musik dan efek suara yang disintesis langsung lewat Web Audio API, serta suara karakter dari Speech Synthesis. Halaman lain memakai gaya ilustrasi yang sama: cerita per bab, koleksi rasa dengan botol berputar, resep yang gelasnya terisi saat di-scroll, toko pre-order, jurnal, dan peta stockist. Semua ilustrasinya vektor orisinal yang digenerate dari kode.",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Web Audio API"],
+    kind: "web",
+    category: "Web — Film Interaktif",
+    liveUrl: "https://winecalders.vercel.app/",
+  },
+  {
     slug: "skkm-app",
     title: "SKKM App",
     description:
@@ -53,25 +83,5 @@ export const projects: Project[] = [
     category: "Web — 3D Interaktif",
     screenshot: "/images/projects/dukun-cover.jpg",
     liveUrl: "/showcase/dukun/index.html",
-  },
-  {
-    slug: "mint-and-cream",
-    title: "Mint & Cream",
-    description:
-      "Situs brand untuk Calders — cream liqueur rasa blueberry, mint, dan madu. Berandanya adalah film animasi bernarasi \u201cThe Honey Moon\u201d yang berjalan mengikuti scroll, lengkap dengan lima gerbang interaktif (tangkap, putar, aduk, tahan), musik dan efek suara yang disintesis langsung lewat Web Audio API, serta suara karakter dari Speech Synthesis. Halaman lain memakai gaya ilustrasi yang sama: cerita per bab, koleksi rasa dengan botol berputar, resep yang gelasnya terisi saat di-scroll, toko pre-order, jurnal, dan peta stockist. Semua ilustrasinya vektor orisinal yang digenerate dari kode.",
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Web Audio API"],
-    kind: "web",
-    category: "Web — Film Interaktif",
-    liveUrl: "https://winecalders.vercel.app/",
-  },
-  {
-    slug: "mount-clader",
-    title: "Mount Clader",
-    description:
-      "Studi rekreasi situs korporat Montfort Group yang kemudian di-rebrand menjadi Calder Group. Hero-nya pegunungan salju 3D di antara awan yang bergerak saat di-scroll, dengan perpindahan bab tiga dimensi dalam satu engine three.js yang tetap hidup antarhalaman, smooth scroll Lenis, animasi GSAP, serta halaman divisi Trading, Capital, Maritime, dan Fort Energy.",
-    tech: ["Next.js", "React", "TypeScript", "Three.js", "GSAP", "Lenis", "Tailwind CSS"],
-    kind: "web",
-    category: "Web — 3D Interaktif",
-    liveUrl: "https://mount-clader.vercel.app/",
   },
 ];

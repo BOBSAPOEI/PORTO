@@ -66,28 +66,19 @@ const slot = (className: string, featured = false): BentoSlot => ({
   tall: className.includes("row-span-2"),
 });
 
-// One block per run of up to five cards; every other block is mirrored so the tall tile alternates sides.
+// One block per run of up to five cards; every other block is mirrored where its layout has sides.
 const BLOCKS: Record<number, (mirrored: boolean) => BentoSlot[]> = {
   1: () => [slot("sm:col-span-2 lg:col-span-8 lg:col-start-3", true)],
   2: (m) =>
     m
       ? [slot("lg:col-span-5"), slot("lg:col-span-7", true)]
       : [slot("lg:col-span-7", true), slot("lg:col-span-5")],
-  3: (m) =>
-    m
-      ? [
-          slot(
-            "sm:col-span-2 lg:col-span-7 lg:col-start-6 lg:row-span-2",
-            true,
-          ),
-          slot("lg:col-span-5 lg:col-start-1"),
-          slot("lg:col-span-5 lg:col-start-1"),
-        ]
-      : [
-          slot("sm:col-span-2 lg:col-span-7 lg:row-span-2", true),
-          slot("lg:col-span-5"),
-          slot("lg:col-span-5"),
-        ],
+  // full-width feature keeps the 16:9 previews uncropped, then a pair below it
+  3: () => [
+    slot("sm:col-span-2 lg:col-span-12", true),
+    slot("lg:col-span-6"),
+    slot("lg:col-span-6"),
+  ],
   4: () => [
     slot("lg:col-span-6"),
     slot("lg:col-span-6"),
@@ -97,12 +88,17 @@ const BLOCKS: Record<number, (mirrored: boolean) => BentoSlot[]> = {
   5: (m) => [...BLOCKS[3](m), slot("lg:col-span-6"), slot("lg:col-span-6")],
 };
 
-/** Bento placement for `count` cards: a tall feature beside two stacked tiles, then a pair. */
+/**
+ * Bento placement for `count` cards: the first two open side by side as a featured pair, then the rest
+ * alternate a full-width feature with a pair below it.
+ */
 export function bentoLayout(count: number): BentoSlot[] {
-  const slots: BentoSlot[] = [];
-  for (let start = 0; start < count; start += 5) {
-    const size = Math.min(5, count - start);
-    slots.push(...BLOCKS[size]((start / 5) % 2 === 1));
+  if (count < 3) return BLOCKS[count]?.(false) ?? [];
+  const slots: BentoSlot[] = [slot("lg:col-span-6", true), slot("lg:col-span-6", true)];
+  let block = 0;
+  for (let start = 2; start < count; start += 3, block++) {
+    const size = Math.min(3, count - start);
+    slots.push(...BLOCKS[size](block % 2 === 1));
   }
   return slots;
 }

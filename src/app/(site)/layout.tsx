@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { EasterEggs } from "@/components/shared/EasterEggs";
 import { CustomCursor } from "@/components/shared/CustomCursor";
 import { GlobalMusicWidget } from "@/components/shared/GlobalMusicWidget";
 import { Preloader } from "@/components/shared/Preloader";
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="flex-1">{children}</main>
           <Footer />
           <GlobalMusicWidget />
+          <EasterEggs />
         </MusicPlayerProvider>
       </body>
     </html>

@@ -70,6 +70,13 @@ const PROJECTS: Result[] = [
     line: "Pegunungan salju 3D yang tetap hidup saat berpindah halaman.",
     href: "/projects?p=mount-clader",
   },
+  {
+    word: "DEEP DIVE",
+    kick: "Proyek 08",
+    title: "Deep Calder",
+    line: "Menyelam 4.800 meter ke laut dalam, dari es kristal 3D sampai bangkai Titanic.",
+    href: "/projects?p=deep-calder",
+  },
 ];
 
 const ABOUT: Result = {
@@ -82,9 +89,9 @@ const ABOUT: Result = {
 };
 
 const STATS: Result = {
-  word: "7 PROYEK",
+  word: "8 PROYEK",
   kick: "Angka",
-  title: "7 proyek, 13 teknologi",
+  title: "8 proyek, 21 teknologi",
   line: "Dari aplikasi iOS sampai web 3D, dari Swift sampai PostgreSQL.",
   href: "/projects",
   linkLabel: "Lihat semua proyek ↗",

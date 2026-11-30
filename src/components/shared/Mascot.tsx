@@ -11,6 +11,7 @@ import { type ThreeEvent, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import {
   CanvasTexture,
+  CubicBezierCurve,
   DoubleSide,
   type Group,
   MathUtils,
@@ -18,6 +19,7 @@ import {
   RepeatWrapping,
   SRGBColorSpace,
   type Sprite,
+  Vector2,
 } from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 
@@ -436,6 +438,17 @@ function paintFace(
 
 const HIP_Y = -1.74; // hips, in the character's own units (head centre is 0)
 const TORSO_Y = -1.36;
+
+// Neck: a fillet turned on a lathe, tangent to the torso's top cap at one end and to the
+// underside of the head at the other, so the two bodies meet in one curve instead of a crease.
+// Torso-local units (cap centred at y 0.12, radius 0.4). The top end sits slightly inside
+// the head so its edge stays hidden when the head tilts.
+const NECK_PROFILE = new CubicBezierCurve(
+  new Vector2(0.346, 0.32),
+  new Vector2(0.316, 0.372),
+  new Vector2(0.37, 0.47),
+  new Vector2(0.433, 0.5),
+).getPoints(48);
 const LEG_LEN = 0.3;
 const SLEEP_AFTER = 20; // seconds without any pointer, touch, scroll or key activity
 
@@ -959,6 +972,10 @@ export function Mascot({
                 {shell}
               </mesh>
               <mesh>
+                <latheGeometry args={[NECK_PROFILE, 128]} />
+                {shell}
+              </mesh>
+              <mesh>
                 <capsuleGeometry args={[0.403, 0.24, 24, 96]} />
                 <meshBasicMaterial
                   map={textures.body}
@@ -1009,12 +1026,12 @@ export function Mascot({
                   position={[side * 0.37, 0.1, 0]}
                 >
                   <mesh position={[0, -0.11, 0]}>
-                    <capsuleGeometry args={[0.1, 0.08, 12, 32]} />
+                    <capsuleGeometry args={[0.1, 0.08, 32, 96]} />
                     {shell}
                   </mesh>
                   <mesh position={[0, -0.1, 0]}>
                     <cylinderGeometry
-                      args={[0.106, 0.106, 0.045, 48, 1, true]}
+                      args={[0.106, 0.106, 0.045, 96, 1, true]}
                     />
                     <meshStandardMaterial
                       map={textures.tapeA}
@@ -1026,16 +1043,21 @@ export function Mascot({
                     ref={side < 0 ? foreL : foreR}
                     position={[0, -0.22, 0]}
                   >
+                    {/* elbow joint, so a bent arm reads as one limb instead of two capsules */}
+                    <mesh>
+                      <sphereGeometry args={[0.096, 64, 48]} />
+                      {shell}
+                    </mesh>
                     <mesh position={[0, -0.06, 0]}>
-                      <capsuleGeometry args={[0.092, 0.06, 12, 32]} />
+                      <capsuleGeometry args={[0.092, 0.06, 32, 96]} />
                       {shell}
                     </mesh>
                     <mesh position={[0, -0.2, 0.01]} scale={[1, 0.95, 0.88]}>
-                      <sphereGeometry args={[0.135, 32, 24]} />
+                      <sphereGeometry args={[0.135, 96, 72]} />
                       {shell}
                     </mesh>
                     <mesh position={[side * -0.08, -0.15, 0.07]}>
-                      <sphereGeometry args={[0.05, 16, 12]} />
+                      <sphereGeometry args={[0.05, 48, 36]} />
                       {shell}
                     </mesh>
                   </group>
@@ -1052,11 +1074,11 @@ export function Mascot({
               position={[side * 0.17, HIP_Y, 0]}
             >
               <mesh position={[0, -0.08, 0]}>
-                <capsuleGeometry args={[0.14, 0.05, 12, 32]} />
+                <capsuleGeometry args={[0.14, 0.05, 32, 96]} />
                 {shell}
               </mesh>
               <mesh position={[0, -0.06, 0]} rotation={[0, side * 0.6, 0]}>
-                <cylinderGeometry args={[0.146, 0.146, 0.05, 48, 1, true]} />
+                <cylinderGeometry args={[0.146, 0.146, 0.05, 96, 1, true]} />
                 <meshStandardMaterial
                   map={textures.tapeB}
                   roughness={0.45}

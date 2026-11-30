@@ -19,7 +19,8 @@ export function CustomCursor() {
     };
     const over = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      setHovering(!!target.closest("a, button, [data-cursor-hover]"));
+      // [data-secret] links stay disguised as plain text
+      setHovering(!!target.closest("a, button, [data-cursor-hover]") && !target.closest("[data-secret]"));
     };
     const leave = () => setVisible(false);
 

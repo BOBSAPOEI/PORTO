@@ -160,9 +160,15 @@ export function ProjectCard({
           </span>
         </div>
 
+        {!featured && (
+          <p className="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
+            {project.description}
+          </p>
+        )}
+
         {featured && (
           <>
-            <p className="mt-3 line-clamp-3 max-w-xl text-[15px] leading-relaxed text-[var(--muted)]">
+            <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[var(--muted)]">
               {project.description}
             </p>
             <ul className="mt-auto flex flex-wrap gap-1.5 pt-5">
